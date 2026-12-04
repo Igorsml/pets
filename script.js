@@ -1,4 +1,8 @@
 const rescued = [
+  ["Сакура", [["sakura-before.jpg", "До", "На улице"], ["sakura-after.jpg", "После", "Дома"]]],
+  ["Сима", [["sima-before.jpg", "До"], ["sima-after.jpg", "После"]]],
+  ["Дымка", [["dymka-before.jpg", "До"]]],
+  ["Хвоя", [["khvoya-before.jpg", "До"], ["khvoya-after.jpg", "После"]]],
   ["Рыжий и чёрный котята", [
     ["vk-457271035.jpg", "До 1", "Вместе у кирпичной стены"],
     ["vk-457271036.jpg", "До 2", "Рыжий котёнок в укрытии"],
@@ -14,7 +18,11 @@ const rescued = [
   ["Шерри", [["Шерри.jpg", "До"], ["Шерри_вырос.jpg", "После"]]],
   ["Шарик", [["Шарик.jpg", "Шарик"], ["Шарик и Ириска.jpg", "С Ириской"]]],
   ["Честер", [["Честер_котенок.jpg", "До", "Первые дни дома"], ["Честер.jpg", "После"]]],
-  ["Черныш", [["Черныш (2).jpg", "До", "В переноске"], ["Черныш.jpg", "После", "Дома"]]],
+  ["Черныш", [
+    ["Черныш (2).jpg", "До", "В переноске"],
+    ["Черныш.jpg", "После 1", "Дома"],
+    ["chernysh-after-2.jpg", "После 2", "Дома"]
+  ]],
   ["Фантик", "Фантик.jpg"],
   ["Тори", "Тори.jpg"],
   ["Кузя", [["Стич_улица.jpg", "До", "На улице"], ["Кузя.jpg", "После"]]],
@@ -113,7 +121,7 @@ function petCard(item) {
     selectedPhoto = photoIndex;
     const photo = item.photos[photoIndex];
     image.src = imagePath(photo.src);
-    note.textContent = photo.note;
+    note.textContent = isGallery ? photo.note : [photo.label, photo.note].filter(Boolean).join(" · ");
     openButton.setAttribute("aria-label", `Открыть фото: ${[item.title, photo.label].filter(Boolean).join(" — ")}`);
     Array.from(switcher.children).forEach((button, buttonIndex) => {
       button.setAttribute("aria-pressed", String(buttonIndex === photoIndex));
