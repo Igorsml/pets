@@ -1,31 +1,30 @@
 const rescued = [
-  ["Рыжий котёнок в укрытии", "vk-457271036.jpg"],
-  ["Два котёнка у кирпичной стены", "vk-457271035.jpg"],
-  ["Рыжий и чёрный котята на подстилке", "vk-457271033.jpg"],
-  ["Чёрный котёнок на полотенце", "vk-457271032.jpg"],
-  ["Светлый котёнок на руках", "vk-457271031.jpg"],
-  ["Два рыжих котёнка", "vk-457270972.jpg"],
-  ["Три котёнка в укрытии", "vk-457270970.jpg"],
+  ["Рыжий и чёрный котята", [
+    ["vk-457271035.jpg", "До 1", "Вместе у кирпичной стены"],
+    ["vk-457271036.jpg", "До 2", "Рыжий котёнок в укрытии"],
+    ["vk-457271033.jpg", "После 1", "Вместе на подстилке"],
+    ["vk-457271032.jpg", "После 2", "Чёрный котёнок на полотенце"],
+    ["vk-457271031.jpg", "После 3", "Светлый котёнок на руках"]
+  ]],
+  ["Два рыжих котёнка", [
+    ["vk-457270970.jpg", "До", "В укрытии вместе с ещё одной кошкой"],
+    ["vk-457270972.jpg", "После"]
+  ]],
   ["Спящий рыжий котёнок", "vk-457270613.jpg"],
-  ["Шерри", "Шерри.jpg"],
-  ["Шерри выросла", "Шерри_вырос.jpg"],
-  ["Шарик", "Шарик.jpg"],
-  ["Шарик и Ириска", "Шарик и Ириска.jpg"],
-  ["Честер", "Честер_котенок.jpg", "Первые дни дома"],
-  ["Честер вырос", "Честер.jpg"],
-  ["Черныш", "Черныш.jpg"],
-  ["Черныш дома", "Черныш (2).jpg"],
+  ["Шерри", [["Шерри.jpg", "До"], ["Шерри_вырос.jpg", "После"]]],
+  ["Шарик", [["Шарик.jpg", "Шарик"], ["Шарик и Ириска.jpg", "С Ириской"]]],
+  ["Честер", [["Честер_котенок.jpg", "До", "Первые дни дома"], ["Честер.jpg", "После"]]],
+  ["Черныш", [["Черныш (2).jpg", "До", "В переноске"], ["Черныш.jpg", "После", "Дома"]]],
   ["Фантик", "Фантик.jpg"],
   ["Тори", "Тори.jpg"],
-  ["Кузя  на улице", "Стич_улица.jpg", "До спасения"],
-  ["Стич дома", "Стич.jpg", ""],
+  ["Кузя", [["Стич_улица.jpg", "До", "На улице"], ["Кузя.jpg", "После"]]],
+  ["Стич дома", "Стич.jpg"],
   ["Серая", "Серая.jpg"],
   ["Серая девочка", "Серая девочка.jpg"],
   ["Рыжик", "Рыжик.jpg"],
   ["Рыжий и Серый", "рыжий и серый.jpg"],
   ["Пушильда", "Пушильда.jpg"],
-  ["Пух", "Пух.jpg"],
-  ["Пух дома", "Пух (2).jpg"],
+  ["Пух", [["Пух (2).jpg", "До"], ["Пух.jpg", "После"]]],
   ["Пирожок", "Пирожок.jpg"],
   ["Персик", "Персик.jpg"],
   ["Моника", "Моника.jpg"],
@@ -33,7 +32,6 @@ const rescued = [
   ["Механик", "Механик.jpg"],
   ["Лучик", "Лучик.jpg"],
   ["Лесси", "Лесси.jpg"],
-  ["Кузя", "Кузя.jpg"],
   ["Кнопка", "Кнопка.jpg"],
   ["Клавдия", "Клавдия.jpg"],
   ["Кисель", "Кисель.jpg"],
@@ -44,9 +42,13 @@ const rescued = [
   ["Белла", "Белла.jpg"],
   ["Две сестрёнки", "wXSxF8JgMFSeVI4ejehkNTkbBRy7LJi3WNgI71qhnvd54_MDAzDcSJKGcf1erpzbxDonQQREkTnwUpY-FQ-LXWgY.jpg"],
   ["Рыжий малыш", "GY_2djOPi_tUgdVduAqMR0JTbHibuWCX-XtmV9v_famo4dUXT66NUb-m2gYPaoUlcGonC5gS8W11m-1sK4yajxpF.jpg"],
-  ["Трёхцветка", "3цветка_1.jpg"],
-  ["Трёхцветка дома", "3хцветка_2.jpg"]
-].map(([title, file, note = ""]) => ({ title, note, src: `assets/img/pets/${file}` }));
+  ["Трёхцветка", [["3цветка_1.jpg", "До"], ["3хцветка_2.jpg", "После", "Дома"]]]
+].map(([title, files]) => ({
+  title,
+  photos: (typeof files === "string" ? [[files]] : files).map(([file, label = "", note = ""]) => ({
+    title, label, note, src: `assets/img/pets/${file}`
+  }))
+}));
 
 const diplomas = [
   ["Майли — Petshop Run, 2 место", "2 место petshop run 2023 Майли.jpg", "2023", "2023"],
@@ -72,28 +74,67 @@ const awards = [
   ["Petshop Days", "petshop days 2024.jpg", "2024", "2024"]
 ].map(([title, file, note, year]) => ({ title, note, year, src: `assets/img/awards/medals/${file}` }));
 
-const allPhotos = [...rescued, ...diplomas, ...awards];
+const petPhotos = rescued.flatMap((item) => item.photos);
+const allPhotos = [...petPhotos, ...diplomas, ...awards];
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = lightbox.querySelector("img");
 const lightboxTitle = lightbox.querySelector("figcaption span");
 const lightboxNote = lightbox.querySelector("figcaption small");
 let activePhoto = 0;
+let lightboxPhotos = allPhotos;
 
 function imagePath(path) {
   return encodeURI(path);
 }
 
-function petCard(item, index) {
+function petCard(item) {
   const figure = document.createElement("figure");
   figure.className = "photo-card observed-card";
-  figure.tabIndex = 0;
-  figure.dataset.photoIndex = index;
-  figure.setAttribute("aria-label", `Открыть фото: ${item.title}`);
   figure.innerHTML = `
-    <img src="${imagePath(item.src)}" alt="${item.title}" loading="lazy" />
-    <span class="card-index">${String(index + 1).padStart(2, "0")}</span>
-    <figcaption><h3>${item.title}</h3><p>${item.note}</p></figcaption>
+    <button class="photo-open" type="button" aria-label="Открыть фото: ${item.title}">
+      <img alt="" loading="lazy" />
+    </button>
+    <figcaption><h3>${item.title}</h3><p></p></figcaption>
   `;
+
+  const openButton = figure.querySelector(".photo-open");
+  const image = openButton.querySelector("img");
+  const note = figure.querySelector("figcaption p");
+  const isGallery = item.photos.length > 1;
+  const gallery = isGallery ? item.photos : allPhotos;
+  let selectedPhoto = 0;
+
+  const switcher = document.createElement("div");
+  switcher.className = "photo-switcher";
+  switcher.setAttribute("role", "group");
+  switcher.setAttribute("aria-label", `Фото: ${item.title}`);
+
+  function selectPhoto(photoIndex) {
+    selectedPhoto = photoIndex;
+    const photo = item.photos[photoIndex];
+    image.src = imagePath(photo.src);
+    note.textContent = photo.note;
+    openButton.setAttribute("aria-label", `Открыть фото: ${[item.title, photo.label].filter(Boolean).join(" — ")}`);
+    Array.from(switcher.children).forEach((button, buttonIndex) => {
+      button.setAttribute("aria-pressed", String(buttonIndex === photoIndex));
+    });
+  }
+
+  if (isGallery) {
+    item.photos.forEach((photo, photoIndex) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = photo.label;
+      button.addEventListener("click", () => selectPhoto(photoIndex));
+      switcher.append(button);
+    });
+    figure.querySelector("figcaption").before(switcher);
+  }
+
+  openButton.addEventListener("click", () => {
+    openPhoto(isGallery ? selectedPhoto : petPhotos.indexOf(item.photos[0]), gallery);
+  });
+  selectPhoto(0);
   return figure;
 }
 
@@ -113,13 +154,13 @@ function documentCard(item, globalIndex, type) {
 
 const rescuedGrid = document.querySelector("#rescued-grid");
 document.querySelector("#rescued-count").textContent = rescued.length;
-rescued.forEach((item, index) => rescuedGrid.append(petCard(item, index)));
+rescued.forEach((item) => rescuedGrid.append(petCard(item)));
 
 const diplomasGrid = document.querySelector("#diplomas-grid");
-diplomas.forEach((item, index) => diplomasGrid.append(documentCard(item, rescued.length + index, "diploma")));
+diplomas.forEach((item, index) => diplomasGrid.append(documentCard(item, petPhotos.length + index, "diploma")));
 
 const awardsGrid = document.querySelector("#awards-grid");
-awards.forEach((item, index) => awardsGrid.append(documentCard(item, rescued.length + diplomas.length + index, "award")));
+awards.forEach((item, index) => awardsGrid.append(documentCard(item, petPhotos.length + diplomas.length + index, "award")));
 
 function createYearFilter(containerId, grid, items) {
   const container = document.querySelector(containerId);
@@ -151,15 +192,16 @@ createYearFilter("#diplomas-filter", diplomasGrid, diplomas);
 createYearFilter("#awards-filter", awardsGrid, awards);
 
 function showPhoto(index) {
-  activePhoto = (index + allPhotos.length) % allPhotos.length;
-  const item = allPhotos[activePhoto];
+  activePhoto = (index + lightboxPhotos.length) % lightboxPhotos.length;
+  const item = lightboxPhotos[activePhoto];
   lightboxImage.src = imagePath(item.src);
   lightboxImage.alt = item.title;
-  lightboxTitle.textContent = item.title;
+  lightboxTitle.textContent = [item.title, item.label].filter(Boolean).join(" — ");
   lightboxNote.textContent = item.note;
 }
 
-function openPhoto(index) {
+function openPhoto(index, photos = allPhotos) {
+  lightboxPhotos = photos;
   showPhoto(index);
   lightbox.showModal();
   document.body.classList.add("modal-open");
