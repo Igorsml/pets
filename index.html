@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090b" />
+  <meta name="description" content="Истории спасённых животных, грамоты и награды команды помощи животным." />
+  <title>Хвосты в безопасности</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#rescued">Перейти к историям</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="На главную">
+      <span class="brand-mark" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><b></b>
+      </span>
+      <span>Pets<span class="brand-dot"></span></span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <a href="#rescued">Спасли <span>39</span></a>
+      <a href="#diplomas">Грамоты <span>09</span></a>
+      <a href="#awards">Награды <span>09</span></a>
+    </nav>
+    <a class="header-action" href="#rescued">Смотреть истории</a>
+  </header>
+
+  <main id="top">
+    <section class="gallery-section rescued-section" id="rescued" aria-labelledby="rescued-title">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow cyan"><span></span> Наши герои</p>
+          <h2 id="rescued-title">Спасли</h2>
+        </div>
+        <p>У каждого из них была своя точка отсчёта. Теперь у каждого есть имя, дом и своя история.</p>
+      </div>
+      <div class="pet-grid" id="rescued-grid"></div>
+    </section>
+
+    <section class="manifesto" aria-label="Наш принцип">
+      <p class="reveal">Не просто забрать <span>с улицы.</span><br />Дать повод <em>гордиться.</em></p>
+    </section>
+
+    <section class="gallery-section document-section" id="diplomas" aria-labelledby="diplomas-title">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow magenta"><span></span> Труд и доверие</p>
+          <h2 id="diplomas-title">Грамоты</h2>
+        </div>
+        <p>Результаты занятий, терпения и настоящего взаимопонимания между человеком и собакой.</p>
+      </div>
+      <div class="year-filter reveal" id="diplomas-filter" aria-label="Фильтр грамот по годам"></div>
+      <div class="document-grid" id="diplomas-grid"></div>
+    </section>
+
+    <section class="gallery-section awards-section" id="awards" aria-labelledby="awards-title">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow lime"><span></span> Повод гордиться</p>
+          <h2 id="awards-title">Награды</h2>
+        </div>
+        <p>Медали с соревнований и фестивалей. За каждой — часы тренировок и радость общей победы.</p>
+      </div>
+      <div class="year-filter reveal" id="awards-filter" aria-label="Фильтр наград по годам"></div>
+      <div class="award-grid" id="awards-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>
+      <span>Pets<span class="brand-dot">.</span></span>
+    </a>
+    <p>У спасения есть имена.</p>
+    <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox-close" type="button" aria-label="Закрыть">×</button>
+    <button class="lightbox-nav prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <figure>
+      <img src="" alt="" />
+      <figcaption><span></span><small></small></figcaption>
+    </figure>
+    <button class="lightbox-nav next" type="button" aria-label="Следующее фото">›</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
