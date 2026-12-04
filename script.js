@@ -47,7 +47,7 @@ const rescued = [
   ["Каштанчик", "Каштанчик.jpg"],
   ["Евсей", "Евсей.jpg"],
   ["Бетмен", "Бетмен.jpg"],
-  ["Белла", "Белла.jpg"],
+  ["Белла", [["bella-before.jpg", "До"], ["bella-after.jpg", "После"], ["Белла.jpg", "Ещё фото"]]],
   ["Две сестрёнки", "wXSxF8JgMFSeVI4ejehkNTkbBRy7LJi3WNgI71qhnvd54_MDAzDcSJKGcf1erpzbxDonQQREkTnwUpY-FQ-LXWgY.jpg"],
   ["Рыжий малыш", "GY_2djOPi_tUgdVduAqMR0JTbHibuWCX-XtmV9v_famo4dUXT66NUb-m2gYPaoUlcGonC5gS8W11m-1sK4yajxpF.jpg"],
   ["Трёхцветка", [["3цветка_1.jpg", "До"], ["3хцветка_2.jpg", "После", "Дома"]]]
