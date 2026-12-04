@@ -1,4 +1,12 @@
 const rescued = [
+  ["Рыжий котёнок в укрытии", "vk-457271036.jpg"],
+  ["Два котёнка у кирпичной стены", "vk-457271035.jpg"],
+  ["Рыжий и чёрный котята на подстилке", "vk-457271033.jpg"],
+  ["Чёрный котёнок на полотенце", "vk-457271032.jpg"],
+  ["Светлый котёнок на руках", "vk-457271031.jpg"],
+  ["Два рыжих котёнка", "vk-457270972.jpg"],
+  ["Три котёнка в укрытии", "vk-457270970.jpg"],
+  ["Спящий рыжий котёнок", "vk-457270613.jpg"],
   ["Шерри", "Шерри.jpg"],
   ["Шерри выросла", "Шерри_вырос.jpg"],
   ["Шарик", "Шарик.jpg"],
@@ -104,6 +112,7 @@ function documentCard(item, globalIndex, type) {
 }
 
 const rescuedGrid = document.querySelector("#rescued-grid");
+document.querySelector("#rescued-count").textContent = rescued.length;
 rescued.forEach((item, index) => rescuedGrid.append(petCard(item, index)));
 
 const diplomasGrid = document.querySelector("#diplomas-grid");
