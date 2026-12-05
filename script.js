@@ -1,7 +1,11 @@
 const rescued = [
   ["Сакура", [["sakura-before.jpg", "До", "На улице"], ["sakura-after.jpg", "После", "Дома"]]],
   ["Сима", [["sima-before.jpg", "До"], ["sima-after.jpg", "После"]]],
-  ["Дымка", [["dymka-before.jpg", "До"]]],
+  ["Дымка", [
+    ["dymka-before.jpg", "До"],
+    ["dymka-after-1.webp", "После 1", "Дома"],
+    ["dymka-after-2.webp", "После 2", "Дома"]
+  ]],
   ["Хвоя", [["khvoya-before.jpg", "До"], ["khvoya-after.jpg", "После"]]],
   ["Рыжий и чёрный котята", [
     ["vk-457271035.jpg", "До 1", "Вместе у кирпичной стены"],
