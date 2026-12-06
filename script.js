@@ -63,37 +63,42 @@ const rescued = [
 }));
 
 const diplomas = [
-  ["Майли — Petshop Run, 2 место", "2 место petshop run 2023 Майли.jpg", "2023", "2023"],
-  ["Тимми — городской класс, 2 место", "2 место улица Тимми 2023.jpg", "2023", "2023"],
-  ["Винни — послушание, 3 место", "3 место Винни послушка.jpg", "Соревнования", "unknown"],
-  ["Майли — Nosework, класс 0", "eHxEMrBi5RlAcEHWEcaqgtD0aH1cExX79vFZ2PwwXmuAGS3AVgYbCASqKhFyMfqq6V4T2WbjgayHr5afxXsUz3Be.jpg", "2023", "2023"],
-  ["Майли — Petshop Run, 1 место", "petshop run 2023 Майли 1 место.jpg", "2023", "2023"],
-  ["Винни — первые соревнования", "Винни подлива 0 класс 1 соревы.jpg", "Класс 0", "unknown"],
-  ["Майли — класс 0", "Майли 2023 0 класс.jpg", "2023", "2023"],
-  ["Майли — класс 0, 3 место", "Ника Майли 3 место 0 класс 2024 год.jpg", "2024", "2024"],
-  ["Тимми — «Хвостатый сыщик», 2 место", "Хвостатый сищик 2 место Тимми.jpg", "Nosework", "unknown"]
-].map(([title, file, note, year]) => ({ title, note, year, src: `assets/img/awards/diploms/${file}` }));
+  ["Винни — ноузворк, класс 1", "winnie-nosework-2026.jpg", "05.12.2026", "2026", "nosework"],
+  ["Майли — Petshop Run, 2 место", "2 место petshop run 2023 Майли.jpg", "2024", "2024", "petshop"],
+  ["Тимми — городской класс, 2 место", "2 место улица Тимми 2023.jpg", "2023", "2023", "nosework"],
+  ["Винни — послушание, 3 место", "3 место Винни послушка.jpg", "Соревнования", "unknown", "obedience"],
+  ["Майли — ноузворк, класс 0", "eHxEMrBi5RlAcEHWEcaqgtD0aH1cExX79vFZ2PwwXmuAGS3AVgYbCASqKhFyMfqq6V4T2WbjgayHr5afxXsUz3Be.jpg", "2023", "2023", "nosework"],
+  ["Майли — Petshop Run, 1 место", "petshop run 2023 Майли 1 место.jpg", "2023", "2023", "petshop"],
+  ["Винни — первые соревнования", "Винни подлива 0 класс 1 соревы.jpg", "Класс 0", "unknown", "nosework"],
+  ["Майли — класс 0", "Майли 2023 0 класс.jpg", "2024", "2024", "nosework"],
+  ["Майли — класс 0, 3 место", "Ника Майли 3 место 0 класс 2024 год.jpg", "2024", "2024", "nosework"],
+  ["Тимми — «Хвостатый сыщик», 2 место", "Хвостатый сищик 2 место Тимми.jpg", "Petshop × Clever Dog", "unknown", "nosework"]
+].map(([title, file, note, year, category]) => ({ title, note, year, category, src: `assets/img/awards/diploms/${file}` }));
 
 const awards = [
-  ["Первое участие", "0 класс 1 частие.jpg", "Класс 0", "unknown"],
-  ["Городской класс — 2 место", "2 место улица 0 класс.jpg", "Соревнования", "unknown"],
-  ["Petshop Days", "2024 petshopdays.jpg", "2024", "2024"],
-  ["Послушание — 3 место", "3 место послушка.jpg", "Бронза", "unknown"],
-  ["Поиск предметов — 3 место", "3 место предметы.jpg", "Бронза", "unknown"],
-  ["Petshop Days", "petshop days 2021.jpg", "2021", "2021"],
-  ["Petshop Days", "petshop days 2022.jpg", "2022", "2022"],
-  ["Petshop Days", "petshop days 2023.jpg", "2023", "2023"],
-  ["Petshop Days", "petshop days 2024.jpg", "2024", "2024"]
-].map(([title, file, note, year]) => ({ title, note, year, src: `assets/img/awards/medals/${file}` }));
+  ["Участник спортивного сезона", "nosework-season-2026.jpg", "2026", "2026", "nosework"],
+  ["Первое участие", "0 класс 1 частие.jpg", "Класс 0", "unknown", "nosework"],
+  ["Городской класс — 2 место", "2 место улица 0 класс.jpg", "Соревнования", "unknown", "nosework"],
+  ["Petshop Days", "2024 petshopdays.jpg", "2024", "2024", "petshop"],
+  ["Послушание — 3 место", "3 место послушка.jpg", "Бронза", "unknown", "obedience"],
+  ["Поиск предметов — 3 место", "3 место предметы.jpg", "Бронза", "unknown", "nosework"],
+  ["Petshop Days", "petshop days 2021.jpg", "2021", "2021", "petshop"],
+  ["Petshop Days", "petshop days 2022.jpg", "2022", "2022", "petshop"],
+  ["Petshop Days", "petshop days 2023.jpg", "2023", "2023", "petshop"],
+  ["Petshop Days", "petshop days 2024.jpg", "2024", "2024", "petshop"]
+].map(([title, file, note, year, category]) => ({ title, note, year, category, src: `assets/img/awards/medals/${file}` }));
 
 const petPhotos = rescued.flatMap((item) => item.photos);
-const allPhotos = [...petPhotos, ...diplomas, ...awards];
+const categories = [["nosework", "Ноузворк"], ["petshop", "Petshop"], ["obedience", "Послушание"]];
+const galleries = { rescued, diplomas, awards };
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = lightbox.querySelector("img");
 const lightboxTitle = lightbox.querySelector("figcaption span");
 const lightboxNote = lightbox.querySelector("figcaption small");
+const lightboxPrev = lightbox.querySelector(".prev");
+const lightboxNext = lightbox.querySelector(".next");
 let activePhoto = 0;
-let lightboxPhotos = allPhotos;
+let lightboxPhotos = [];
 
 function imagePath(path) {
   return encodeURI(path);
@@ -113,7 +118,7 @@ function petCard(item) {
   const image = openButton.querySelector("img");
   const note = figure.querySelector("figcaption p");
   const isGallery = item.photos.length > 1;
-  const gallery = isGallery ? item.photos : allPhotos;
+  const gallery = isGallery ? item.photos : petPhotos;
   let selectedPhoto = 0;
 
   const switcher = document.createElement("div");
@@ -150,58 +155,101 @@ function petCard(item) {
   return figure;
 }
 
-function documentCard(item, globalIndex, type) {
+function documentCard(item, type, open) {
   const figure = document.createElement("figure");
   figure.className = type === "diploma" ? "document-card reveal" : "award-card reveal";
   figure.tabIndex = 0;
-  figure.dataset.photoIndex = globalIndex;
-  figure.dataset.year = item.year;
+  figure.setAttribute("role", "button");
   figure.setAttribute("aria-label", `Открыть фото: ${item.title}`);
   figure.innerHTML = `
     <div class="image-wrap"><img src="${imagePath(item.src)}" alt="${item.title}" loading="lazy" /></div>
     <figcaption><h3>${item.title}</h3><small>${item.note}</small></figcaption>
   `;
+  figure.addEventListener("click", open);
+  figure.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      open();
+    }
+  });
   return figure;
 }
 
-const rescuedGrid = document.querySelector("#rescued-grid");
-document.querySelector("#rescued-count").textContent = rescued.length;
-rescued.forEach((item) => rescuedGrid.append(petCard(item)));
-
-const diplomasGrid = document.querySelector("#diplomas-grid");
-diplomas.forEach((item, index) => diplomasGrid.append(documentCard(item, petPhotos.length + index, "diploma")));
-
-const awardsGrid = document.querySelector("#awards-grid");
-awards.forEach((item, index) => awardsGrid.append(documentCard(item, petPhotos.length + diplomas.length + index, "award")));
-
-function createYearFilter(containerId, grid, items) {
-  const container = document.querySelector(containerId);
-  const years = [...new Set(items.map((item) => item.year).filter((year) => year !== "unknown"))].sort().reverse();
-  const filters = ["all", ...years, "unknown"];
-
-  filters.forEach((year) => {
+function createFilter(container, options, onChange) {
+  const buttons = options.map(([value, label]) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.dataset.year = year;
-    button.textContent = year === "all" ? "Все" : year === "unknown" ? "Без года" : year;
-    button.classList.toggle("active", year === "all");
-    button.setAttribute("aria-pressed", String(year === "all"));
+    button.textContent = label;
+    button.setAttribute("aria-pressed", String(value === "all"));
     button.addEventListener("click", () => {
-      container.querySelectorAll("button").forEach((item) => {
-        const isActive = item === button;
-        item.classList.toggle("active", isActive);
-        item.setAttribute("aria-pressed", String(isActive));
-      });
-      [...grid.children].forEach((card) => {
-        card.hidden = year !== "all" && card.dataset.year !== year;
-      });
+      buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      onChange(value);
     });
-    container.append(button);
+    return button;
   });
+  container.append(...buttons);
 }
 
-createYearFilter("#diplomas-filter", diplomasGrid, diplomas);
-createYearFilter("#awards-filter", awardsGrid, awards);
+function renderAwards(root, items, type) {
+  let selectedCategory = "all";
+  let selectedYear = "all";
+  let visiblePhotos = [];
+  const container = root.querySelector(".award-groups");
+  const empty = root.querySelector(".filter-empty");
+  const groups = categories.filter(([category]) => items.some((item) => item.category === category))
+    .map(([category, label]) => {
+      const section = document.createElement("section");
+      section.className = "award-group";
+      section.innerHTML = `<h2>${label}</h2><div class="${type === "diploma" ? "document-grid" : "award-grid"}"></div>`;
+      const grid = section.querySelector("div");
+      const entries = items.filter((item) => item.category === category).map((item) => {
+        const card = documentCard(item, type, () => openPhoto(visiblePhotos.indexOf(item), visiblePhotos));
+        grid.append(card);
+        return { item, card };
+      });
+      container.append(section);
+      return { category, label, section, entries };
+    });
+
+  function applyFilters() {
+    visiblePhotos = [];
+    groups.forEach(({ category, section, entries }) => {
+      const categoryMatches = selectedCategory === "all" || category === selectedCategory;
+      entries.forEach(({ item, card }) => {
+        card.hidden = !categoryMatches || (selectedYear !== "all" && item.year !== selectedYear);
+        if (!card.hidden) visiblePhotos.push(item);
+      });
+      section.hidden = entries.every(({ card }) => card.hidden);
+    });
+    empty.hidden = visiblePhotos.length > 0;
+  }
+
+  const years = [...new Set(items.map((item) => item.year))].sort().reverse();
+  const yearOptions = years.filter((year) => year !== "unknown").map((year) => [year, year]);
+  if (years.includes("unknown")) yearOptions.push(["unknown", "Без года"]);
+  createFilter(root.querySelector("[data-category-filter]"), [["all", "Все типы"], ...groups.map(({ category, label }) => [category, label])], (value) => {
+    selectedCategory = value;
+    applyFilters();
+  });
+  createFilter(root.querySelector("[data-year-filter]"), [["all", "Все годы"], ...yearOptions], (value) => {
+    selectedYear = value;
+    applyFilters();
+  });
+  applyFilters();
+}
+
+document.querySelectorAll("[data-gallery-count]").forEach((count) => {
+  count.textContent = galleries[count.dataset.galleryCount].length;
+});
+
+const page = document.querySelector("[data-gallery]");
+const galleryKey = page.dataset.gallery;
+if (galleryKey === "rescued") {
+  const grid = page.querySelector(".pet-grid");
+  rescued.forEach((item) => grid.append(petCard(item)));
+} else {
+  renderAwards(page, galleries[galleryKey], galleryKey === "diplomas" ? "diploma" : "award");
+}
 
 function showPhoto(index) {
   activePhoto = (index + lightboxPhotos.length) % lightboxPhotos.length;
@@ -212,32 +260,24 @@ function showPhoto(index) {
   lightboxNote.textContent = item.note;
 }
 
-function openPhoto(index, photos = allPhotos) {
+function openPhoto(index, photos) {
   lightboxPhotos = photos;
+  lightboxPrev.hidden = photos.length < 2;
+  lightboxNext.hidden = photos.length < 2;
   showPhoto(index);
   lightbox.showModal();
   document.body.classList.add("modal-open");
 }
 
-document.addEventListener("click", (event) => {
-  const card = event.target.closest("[data-photo-index]");
-  if (card) openPhoto(Number(card.dataset.photoIndex));
-});
-
 document.addEventListener("keydown", (event) => {
-  const card = event.target.closest?.("[data-photo-index]");
-  if (card && (event.key === "Enter" || event.key === " ")) {
-    event.preventDefault();
-    openPhoto(Number(card.dataset.photoIndex));
-  }
   if (!lightbox.open) return;
   if (event.key === "ArrowLeft") showPhoto(activePhoto - 1);
   if (event.key === "ArrowRight") showPhoto(activePhoto + 1);
 });
 
 lightbox.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
-lightbox.querySelector(".prev").addEventListener("click", () => showPhoto(activePhoto - 1));
-lightbox.querySelector(".next").addEventListener("click", () => showPhoto(activePhoto + 1));
+lightboxPrev.addEventListener("click", () => showPhoto(activePhoto - 1));
+lightboxNext.addEventListener("click", () => showPhoto(activePhoto + 1));
 lightbox.addEventListener("click", (event) => {
   if (event.target === lightbox) lightbox.close();
 });
@@ -259,13 +299,3 @@ document.querySelectorAll(".reveal, .observed-card").forEach((element, index) =>
   element.style.transitionDelay = `${Math.min(index % 6, 5) * 45}ms`;
   revealObserver.observe(element);
 });
-
-const navLinks = [...document.querySelectorAll("nav a")];
-const sectionObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    navLinks.forEach((link) => link.classList.toggle("active", link.hash === `#${entry.target.id}`));
-  });
-}, { rootMargin: "-25% 0px -60%", threshold: 0 });
-
-document.querySelectorAll("#rescued, #diplomas, #awards").forEach((section) => sectionObserver.observe(section));

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090b" />
+  <meta name="description" content="Медали по ноузворку, послушанию и с фестивалей Petshop." />
+  <title>Медали — Хвосты в безопасности</title>
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+
+<body>
+  <a class="skip-link" href="#awards">Перейти к галерее</a>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="На главную">
+      <span class="brand-mark" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><b></b>
+      </span>
+      <span>Pets<span class="brand-dot"></span></span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <a href="./">Питомцы <span data-gallery-count="rescued"></span></a>
+      <a href="diplomas.html">Грамоты <span data-gallery-count="diplomas"></span></a>
+      <a href="medals.html" aria-current="page">Медали <span data-gallery-count="awards"></span></a>
+    </nav>
+    <a class="header-action" href="./#rescued">Смотреть истории</a>
+  </header>
+
+  <main id="top">
+    <section class="gallery-section awards-section" id="awards" data-gallery="awards" aria-labelledby="awards-title">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow lime"><span></span> Повод гордиться</p>
+          <h1 id="awards-title">Медали</h1>
+        </div>
+        <p>Медали с соревнований и фестивалей. За каждой — часы тренировок и радость общей победы.</p>
+      </div>
+      <div class="gallery-filters reveal">
+        <div class="gallery-filter" role="group" aria-labelledby="category-label">
+          <span id="category-label">Тип</span>
+          <div class="filter-options" data-category-filter></div>
+        </div>
+        <div class="gallery-filter" role="group" aria-labelledby="year-label">
+          <span id="year-label">Год</span>
+          <div class="filter-options" data-year-filter></div>
+        </div>
+      </div>
+      <p class="filter-empty" role="status" hidden>По выбранным фильтрам ничего не найдено.</p>
+      <div class="award-groups"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="./">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>
+      <span>Pets<span class="brand-dot">.</span></span>
+    </a>
+    <p>У спасения есть имена.</p>
+    <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox-close" type="button" aria-label="Закрыть">×</button>
+    <button class="lightbox-nav prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <figure>
+      <img src="" alt="" />
+      <figcaption><span></span><small></small></figcaption>
+    </figure>
+    <button class="lightbox-nav next" type="button" aria-label="Следующее фото">›</button>
+  </dialog>
+
+  <script src="script.js?v=5"></script>
+</body>
+
+</html>
